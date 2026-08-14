@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拼多多智能推广项目汇报</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #18202a;
+      --muted: #657080;
+      --line: #dfe4ea;
+      --blue: #2563eb;
+      --green: #0f8a5f;
+      --orange: #c26716;
+      --red: #b42318;
+      --shadow: 0 10px 28px rgba(21, 34, 50, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid #b9c8e8;
+      border-radius: 6px;
+      color: #1e4fa8;
+      background: #eef4ff;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .metric {
+      min-height: 88px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 24px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .nav {
+      position: sticky;
+      top: 18px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .nav button {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 10px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 48px;
+      margin: 2px 0;
+      padding: 10px;
+      border: 0;
+      border-radius: 6px;
+      color: var(--text);
+      background: transparent;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: #eef3f8;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .dot.green { background: var(--green); }
+    .dot.orange { background: var(--orange); }
+    .dot.red { background: var(--red); }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section {
+      display: none;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .section-intro {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .capability {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .capability summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 58px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .capability summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .capability summary::after {
+      content: "+";
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .capability[open] summary::after {
+      content: "-";
+      color: var(--blue);
+      border-color: #b9c8e8;
+      background: #eef4ff;
+    }
+
+    .detail {
+      padding: 0 16px 16px;
+      color: #303946;
+      line-height: 1.72;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail p {
+      margin: 14px 0;
+    }
+
+    .detail ul,
+    .detail ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    .detail li {
+      margin: 6px 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 5px;
+      background: #f1f4f7;
+      color: #445061;
+      font-size: 13px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0 8px;
+    }
+
+    .flow span {
+      min-height: 52px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #f8fafc;
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .flow button {
+      min-height: 52px;
+      padding: 10px;
+      border: 1px solid #b9c8e8;
+      border-radius: 6px;
+      color: #173f8a;
+      background: #eef4ff;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .flow button:hover,
+    .flow button.active {
+      border-color: var(--blue);
+      background: #e1ecff;
+    }
+
+    .inline-panel {
+      display: none;
+      margin: 14px 0;
+      padding: 16px;
+      border: 1px solid #b9c8e8;
+      border-radius: 8px;
+      background: #f7fbff;
+    }
+
+    .inline-panel.active {
+      display: block;
+    }
+
+    .inline-panel h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .info-box {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .info-box h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .code-block {
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 8px;
+      color: #dbe7ff;
+      background: #111827;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      header,
+      .layout,
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        position: static;
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 20px 14px 32px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .flow {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <h1>拼多多智能推广项目汇报</h1>
+        <p class="subtitle">项目围绕推广计划的自动采集、SOP + AI 决策、飞书审核、后台执行、审计复盘构建闭环，目标是把推广优化从人工判断推进到可追踪、可执行、可学习的系统流程。</p>
+      </div>
+      <div class="badge">完整流程：采集 -> 决策 -> 审核 -> 执行 -> 复盘</div>
+    </header>
+
+    <section class="summary" aria-label="能力概览">
+      <div class="metric"><strong>3</strong><span>爬虫采集能力</span></div>
+      <div class="metric"><strong>4</strong><span>AI 自动决策能力</span></div>
+      <div class="metric"><strong>2</strong><span>成长核心能力</span></div>
+      <div class="metric"><strong>1</strong><span>MCP / Codex 调用入口</span></div>
+    </section>
+
+    <div class="layout">
+      <nav class="nav" aria-label="汇报分类">
+        <button class="active" data-target="crawler"><span class="dot"></span><span>爬虫部分</span><span class="count">3 项</span></button>
+        <button data-target="ai"><span class="dot green"></span><span>AI 部分</span><span class="count">4 项</span></button>
+        <button data-target="learning"><span class="dot orange"></span><span>成长核心</span><span class="count">2 项</span></button>
+        <button data-target="integration"><span class="dot red"></span><span>调用部分</span><span class="count">1 项</span></button>
+      </nav>
+
+      <section id="crawler" class="section active">
+        <h2>爬虫部分</h2>
+        <p class="section-intro">负责连接拼多多后台，把真实推广数据稳定采集出来，并同步到飞书表，作为后续 AI 和 SOP 决策的数据基础。</p>
+
+        <details class="capability" open>
+          <summary>自动登录拼多多后台</summary>
+          <div class="detail">
+            <p>系统会读取本地账号配置和 Cookie 登录态，优先复用有效登录态；如果 Cookie 失效，会自动进入登录流程刷新 Cookie。</p>
+            <div class="tag-row">
+              <span class="tag">Cookie 复用</span>
+              <span class="tag">失效自动刷新</span>
+              <span class="tag">Chrome 自动化</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="capability">
+          <summary>自动采集推广计划数据</summary>
+          <div class="detail">
+            <p>系统打开拼多多推广后台，采集推广计划列表和详情数据，包含计划 ID、阶段、ROI、GMV、曝光、点击率、预算消耗等关键指标。</p>
+            <ul>
+              <li>采集推广计划列表，筛选指定负责人或计划组。</li>
+              <li>进入详情页读取 3 日、7 日、昨日等维度数据。</li>
+              <li>整理成后续 AI 决策可直接使用的结构化输入。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="capability">
+          <summary>自动备份到飞书表</summary>
+          <div class="detail">
+            <p>每次采集完成后，系统会把本轮采集结果写入飞书多维表，作为每日数据留档，方便运营和管理侧查看。</p>
+            <div class="tag-row">
+              <span class="tag">每日数据备份</span>
+              <span class="tag">多维表写入</span>
+              <span class="tag">运行批次归档</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="ai" class="section">
+        <h2>AI 部分</h2>
+        <p class="section-intro">负责把采集数据转化为可执行的推广建议，并判断哪些建议可以自动执行，哪些需要飞书审核或风控拦截。</p>
+
+        <details class="capability" open>
+          <summary>自动生成 AI + SOP 决策</summary>
+          <div class="detail">
+            <p>这一部分可以理解为项目的“推广决策引擎”。系统不是让 AI 直接调参，而是采用“数据特征工程 + SOP 规则引擎 + 运营经验层 + 历史案例检索 + AI 综合判断”的多层决策架构。</p>
+            <div class="flow">
+              <button type="button" class="flow-trigger" data-panel="feature-panel">数据标准化与特征工程</button>
+              <button type="button" class="flow-trigger" data-panel="sop-panel">SOP 规则引擎</button>
+              <button type="button" class="flow-trigger" data-panel="operator-panel">运营经验约束</button>
+              <span>历史案例回溯</span>
+              <span>AI 综合判断</span>
+              <span>最终推荐</span>
+            </div>
+            <div id="feature-panel" class="inline-panel">
+              <h3>数据标准化与特征工程</h3>
+              <p>系统会先将采集到的数据整理成决策引擎可识别的结构化输入。原始数据包括：商品 ID、推广计划名称、花费、成交金额、ROI、曝光、点击、CTR、预算、目标 ROI、推广阶段。</p>
+              <p>但 AI 和 SOP 不能直接看一堆杂乱数据就调价，所以系统会先做两件事。</p>
+              <div class="two-col">
+                <div class="info-box">
+                  <h4>1. 数据标准化</h4>
+                  <p>把不同来源、不同格式的数据统一成固定字段，让后面的规则和 AI 都能稳定读取。</p>
+                  <ul>
+                    <li><strong>plan_id</strong>：计划 ID</li>
+                    <li><strong>actual_roi_7d</strong>：7 日 ROI</li>
+                    <li><strong>gmv_3d</strong>：近 3 日成交金额</li>
+                    <li><strong>target_roi_current</strong>：当前目标 ROI</li>
+                    <li><strong>impressions_3d</strong>：近 3 日曝光</li>
+                    <li><strong>ctr_3d</strong>：近 3 日点击率</li>
+                    <li><strong>daily_budget</strong>：日预算</li>
+                    <li><strong>last_adjustment_at</strong>：上次调整时间</li>
+                  </ul>
+                </div>
+                <div class="info-box">
+                  <h4>2. 特征工程</h4>
+                  <p>不是只保留原始数值，而是进一步计算出可判断的业务信号。</p>
+                  <ul>
+                    <li>7 日 ROI &lt; 4：判断为 A 阶段</li>
+                    <li>7 日 ROI 在 4-5：判断为 B 阶段</li>
+                    <li>7 日 ROI &gt; 5：判断为 C 阶段</li>
+                    <li>近 3 日 GMV &gt; 0：说明已有成交</li>
+                    <li>曝光比上一周期上涨：说明流量在增长</li>
+                    <li>CTR 下滑：说明点击质量可能变差</li>
+                    <li>距上次调整不足 3 天：进入冷却期，不建议再调</li>
+                    <li>预算提前耗尽：可能限制了放量</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div id="sop-panel" class="inline-panel">
+              <h3>SOP 规则引擎示例</h3>
+              <p>SOP 规则引擎在代码中表现为结构化规则配置：每条规则都有触发条件、优先级、动作、调整字段、观察窗口和回滚条件。</p>
+              <pre class="code-block"><code>const sopRule = {
+  id: "B_03_TRAFFIC_AND_CTR_UP",
+  priority: 4,
+  decision: "SOP_DECISION",
+  action: "INCREASE_TARGET_ROI",
+
+  // 命中条件：B 阶段 + 曝光上涨 + CTR 上涨
+  when: {
+    all: ["STAGE_B", "IMPRESSION_UP", "CTR_UP"]
+  },
+
+  // 调价规则：当前目标 ROI 上调 5%
+  adjustment: {
+    field: "target_roi_current",
+    type: "multiply",
+    value: 1.05
+  },
+
+  // 辅助建议：预算可作为人工确认项
+  secondaryAdjustment: {
+    field: "daily_budget",
+    type: "multiply",
+    value: 1.2,
+    requiresConfirmation: true
+  },
+
+  observationWindow: "3h/3d/7d",
+  riskLevel: "MEDIUM",
+  reason: "B 阶段曝光和点击率同时上涨，属于较强放量信号。"
+};</code></pre>
+              <pre class="code-block"><code>const guardRule = {
+  id: "P0_COOLDOWN",
+  priority: 0,
+  decision: "NO_ACTION",
+  action: "HOLD",
+
+  // 风险边界：距上次调整不足冷却期
+  when: {
+    any: ["COOLDOWN_NOT_READY"]
+  },
+
+  adjustment: null,
+  observationWindow: "等待冷却期结束后再判断",
+  riskLevel: "MEDIUM",
+              reason: "上次调整未满观察窗口，除止损外不重复给新调整建议。"
+};</code></pre>
+            </div>
+            <div id="operator-panel" class="inline-panel">
+              <h3>运营经验约束</h3>
+              <p>运营经验约束用于限制 AI 的动作边界，避免只看单一指标就频繁调参。它把多位运营的共识整理成可审计的判断原则。</p>
+              <div class="two-col">
+                <div class="info-box">
+                  <h4>调整动作约束</h4>
+                  <ul>
+                    <li>单次只调整一个主要变量，避免 ROI、预算、出价同时变化。</li>
+                    <li>默认小步幅调整，目标 ROI 通常按 5% 或 +0.1 级别微调。</li>
+                    <li>调整后必须观察完整周期，不因短期波动连续追调。</li>
+                    <li>预算增加属于更高风险动作，优先进入人工确认。</li>
+                  </ul>
+                </div>
+                <div class="info-box">
+                  <h4>诊断顺序约束</h4>
+                  <ul>
+                    <li>先看曝光，判断流量入口是否变大或变小。</li>
+                    <li>再看点击率，判断点击质量是否稳定。</li>
+                    <li>再看转化和 GMV，判断成交承接能力。</li>
+                    <li>最后看 ROI 和总利润，决定是放量、收缩还是保持。</li>
+                  </ul>
+                </div>
+                <div class="info-box">
+                  <h4>风险控制约束</h4>
+                  <ul>
+                    <li>日预算优先作为风险控制工具，不轻易扩大预算。</li>
+                    <li>冷启动计划需要先拿到有效样本，再判断是否放量。</li>
+                    <li>曝光上涨但 CTR 或转化变差时，不直接扩大动作。</li>
+                    <li>旺季或强势链接才允许适度放宽调整幅度。</li>
+                  </ul>
+                </div>
+                <div class="info-box">
+                  <h4>阶段管理约束</h4>
+                  <ul>
+                    <li>A 阶段偏成交验证，优先保证能拿到流量和成交样本。</li>
+                    <li>B 阶段偏稳定培养，重点控制 ROI 与流量质量平衡。</li>
+                    <li>C 阶段偏利润保护，优先避免过度放量导致利润下滑。</li>
+                    <li>测款计划按阶段保留优秀链接，不机械追求固定数量。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p>特征工程会把采集数据整理成统一决策输入，包括：计划 ID、生命周期阶段、7 日 ROI、3 日 GMV、当前目标 ROI、曝光变化率、CTR 变化率、预算消耗状态、距上次调整时间、是否完成学习阶段等。</p>
+            <p>调价规则采用分阶段策略：A 阶段偏冷启动和成交验证，B 阶段偏稳定培养，C 阶段偏利润保护。常见动作包括目标 ROI 按比例上调 5%、目标 ROI 小幅加 0.1、目标 ROI 下调 5%、预算按比例收缩或进入人工复核。</p>
+            <p>SOP 规则引擎负责设定硬边界，例如：数据不完整不调、冷却期不足不调、目标 ROI 不低于止损线、单次只调整一个主变量、调整后必须设置观察窗口和回滚条件。</p>
+            <p>AI 的作用是做综合判断：在 SOP 边界内结合运营经验、历史相似案例、当前风险信号，判断是否执行、保持观察、降风险处理或交给人工复核。</p>
+            <p>最终推荐会输出完整的结构化结果：决策类型、执行动作、调整字段、调整幅度、命中规则、决策原因、风险等级、观察周期、回滚条件和审计 caseId。</p>
+          </div>
+        </details>
+
+        <details class="capability">
+          <summary>自动判断是否需要审核</summary>
+          <div class="detail">
+            <p>审核判断由“自动抉择引擎 + 风控守卫”共同完成。系统会先识别建议是否具备可执行动作，再判断动作风险、规则确定性、历史调整频率和是否需要人工确认。</p>
+            <ul>
+              <li>无执行动作：例如 HOLD、NO_ACTION、数据不完整、继续观察，系统自动跳过，不进入后台修改。</li>
+              <li>低风险确定性动作：例如目标 ROI × 1.05、目标 ROI + 0.1、预算保护性收缩，若命中明确 SOP 且风控通过，可自动执行。</li>
+              <li>需要人工审核：例如预算增加、暂停或关闭计划、AI 和 SOP 意见冲突、风险等级较高、辅助调整需要确认，系统通过飞书交给负责人确认。</li>
+              <li>风控拦截：如果距上次真实调整不足 3 天、同计划当天已调整、单次调整幅度超过阈值、ROI 或花费数据异常，系统直接拦截并写入审计日志。</li>
+              <li>价格回溯与保护性回滚：系统会保留调整前值，如果调整后 1-2 天内曝光或关键指标异常下滑，可生成回滚候选动作，将目标 ROI 或预算恢复到上一次稳定值。</li>
+            </ul>
+            <p>自动选择会进行选项评分，优先级通常是：保护性回滚、持续掉量修复、SOP AI 决策、SOP 决策、不操作。只有得分最高且通过风险边界的方案，才会进入自动执行。</p>
+          </div>
+        </details>
+
+        <details class="capability">
+          <summary>自动执行部分低风险调整</summary>
+          <div class="detail">
+            <p>对于明确、低风险、通过风控的建议，系统会自动打开拼多多后台执行修改，并在修改后再次读取页面验证是否生效。</p>
+            <div class="tag-row">
+              <span class="tag">目标 ROI 调整</span>
+              <span class="tag">预算调整</span>
+              <span class="tag">执行后校验</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="capability">
+          <summary>自动写入飞书“优化调整表”</summary>
+          <div class="detail">
+            <p>只有后台真实修改成功后，系统才会写入优化调整表，记录商品 ID、日期、调整类型、调整原因、调整前值、调整后值和调整人。</p>
+            <p>这一步保证飞书表不是单纯记录建议，而是记录已经执行并验证过的真实调整。</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="learning" class="section">
+        <h2>成长核心</h2>
+        <p class="section-intro">这一部分把每次真实调整沉淀成机器可读的经验，让后续 AI 不只看规则，也能参考历史效果。</p>
+
+        <details class="capability" open>
+          <summary>自动生成审计日志</summary>
+          <div class="detail">
+            <p>系统会记录每一次关键动作，包括跳过、风控拦截、开始执行、执行成功、执行失败、写入飞书表结果等。</p>
+            <p>审计日志既方便人工追溯，也为后续效果复盘提供机器可读的数据来源。</p>
+          </div>
+        </details>
+
+        <details class="capability">
+          <summary>支持调整后效果复盘</summary>
+          <div class="detail">
+            <p>系统会在后续采集中对比调整前后的 ROI、GMV、曝光、点击等指标，并给调整效果打标签。</p>
+            <ul>
+              <li>SUCCESS：调整有效。</li>
+              <li>FAILED：调整失败。</li>
+              <li>NEUTRAL：效果不明显。</li>
+              <li>ROLLBACK_NEEDED：需要回滚。</li>
+            </ul>
+            <p>这一步既给人看，也主要给机器看。历史复盘结果会反哺下一轮 AI 决策，让系统逐步积累“什么情况该调、什么情况不该调”的真实经验。</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="integration" class="section">
+        <h2>调用部分</h2>
+        <p class="section-intro">项目不仅可以手动命令运行，也封装了 MCP 能力，方便 Codex 或其他 MCP 客户端直接调用完整流程。</p>
+
+        <details class="capability" open>
+          <summary>支持 MCP / Codex 调用完整流程</summary>
+          <div class="detail">
+            <p>通过 MCP Server，可以查询项目状态、读取最新决策报告、读取最新审核与执行结果、运行完整飞书审核流程、检查指定计划的风控结果。</p>
+            <div class="tag-row">
+              <span class="tag">project_status</span>
+              <span class="tag">latest_decision_report</span>
+              <span class="tag">latest_review_replies</span>
+              <span class="tag">run_full_feishu_flow</span>
+              <span class="tag">check_adjustment_safety</span>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll(".nav button"));
+    const sections = Array.from(document.querySelectorAll(".section"));
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.target;
+        buttons.forEach((item) => item.classList.toggle("active", item === button));
+        sections.forEach((section) => section.classList.toggle("active", section.id === target));
+      });
+    });
+
+    document.querySelectorAll(".flow-trigger").forEach((button) => {
+      button.addEventListener("click", () => {
+        const panel = document.getElementById(button.dataset.panel);
+        const willOpen = panel && !panel.classList.contains("active");
+        document.querySelectorAll(".inline-panel").forEach((item) => item.classList.remove("active"));
+        document.querySelectorAll(".flow-trigger").forEach((item) => item.classList.remove("active"));
+        if (panel && willOpen) {
+          panel.classList.add("active");
+          button.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
