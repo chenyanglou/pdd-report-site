@@ -350,6 +350,56 @@
       line-height: 1.55;
     }
 
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .data-table {
+      width: 100%;
+      min-width: 860px;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: #f6f8fb;
+      color: #334155;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tone-positive {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .tone-warning {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .tone-negative {
+      color: var(--red);
+      font-weight: 700;
+    }
+
     @media (max-width: 900px) {
       header,
       .layout,
@@ -404,6 +454,7 @@
         <button data-target="ai"><span class="dot green"></span><span>AI 部分</span><span class="count">4 项</span></button>
         <button data-target="learning"><span class="dot orange"></span><span>成长核心</span><span class="count">2 项</span></button>
         <button data-target="integration"><span class="dot red"></span><span>调用部分</span><span class="count">1 项</span></button>
+        <button data-target="adjustment-result"><span class="dot green"></span><span>调整效果</span><span class="count">4 条</span></button>
       </nav>
 
       <section id="crawler" class="section active">
@@ -676,6 +727,56 @@
               <span class="tag">run_full_feishu_flow</span>
               <span class="tag">check_adjustment_safety</span>
             </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="adjustment-result" class="section">
+        <h2>调整效果</h2>
+        <p class="section-intro">这里汇总最近两天系统真实执行过的调整，只看最开始到最终的变化，不拆中间过程。</p>
+
+        <details class="capability" open>
+          <summary>最近两天真实调整反馈</summary>
+          <div class="detail">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>计划ID</th>
+                    <th>调整动作</th>
+                    <th>调整后反馈</th>
+                    <th>判断</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>906678543304</td>
+                    <td>净目标投产比 5.00 -> 4.51</td>
+                    <td>GMV 1462.91 -> 1927.82，+31.78%；花费 +43.46%；曝光 +72.44%；点击 +103.45%；ROI 4.86 -> 4.47，-8.02%。</td>
+                    <td><span class="tone-positive">偏正向</span>。用一点 ROI 换来了明显放量。</td>
+                  </tr>
+                  <tr>
+                    <td>878635839260</td>
+                    <td>净目标投产比 4.65 -> 4.85</td>
+                    <td>GMV 167.92 -> 259.15，+54.33%；花费 +48.82%；曝光 +22.44%；点击 +40.94%；ROI 4.49 -> 4.66，+3.79%。</td>
+                    <td><span class="tone-positive">正向</span>。GMV 和 ROI 同时变好，是目前最明确的正反馈。</td>
+                  </tr>
+                  <tr>
+                    <td>969678208415</td>
+                    <td>净目标投产比 3.50 -> 3.68</td>
+                    <td>GMV 382.80 -> 346.52，-9.48%；花费 -18.51%；曝光 -29.04%；点击 -24.22%；ROI 3.65 -> 4.05，+10.96%。</td>
+                    <td><span class="tone-warning">中性偏谨慎</span>。ROI 变好，但流量接近掉量阈值，不能继续加压。</td>
+                  </tr>
+                  <tr>
+                    <td>935587123681</td>
+                    <td>净目标投产比 5.00 -> 5.25</td>
+                    <td>GMV 2296.68 -> 266.77，-88.38%；花费 -88.69%；曝光 -30.48%；点击 -41.05%；ROI 4.36 -> 4.48，+2.75%。</td>
+                    <td><span class="tone-negative">负向</span>。ROI 小涨，但成交和流量明显塌了，后续需要重点观察或准备回滚。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>这两天沉淀出的核心经验是：ROI 提升不一定代表调整成功，如果 GMV、曝光、点击大幅下滑，就是压量失败；ROI 小幅下降也不一定是坏事，如果 GMV、曝光、点击明显增长，可能是有效放量。</p>
           </div>
         </details>
       </section>
